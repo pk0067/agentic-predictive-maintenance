@@ -64,12 +64,16 @@ with col2:
                     "final_report": ""            # Default fallback
                 }, config=config)
 
+        # === UPDATE THIS SECTION IN YOUR app.py ===
+
         st.subheader("🔍 Workflow Trace Metrics")
 
-        if result['is_anomaly']:
-            st.error(f"🚨 Anomaly Detected: {result['failure_type']}")
+        # Explicitly check if the failure type is NOT "None" or if an anomaly is explicitly true
+        if result.get('is_anomaly') == True or result.get('failure_type') != "None":
+            st.error(f"🚨 Anomaly Detected: {result.get('failure_type')}")
             st.warning("**Context SOP Retrieved via HuggingFace:**")
-            st.code(result['troubleshooting_sop'], language="markdown")
+            st.code(result.get('troubleshooting_sop',
+                    'No SOP found.'), language="markdown")
         else:
             st.success(
                 "✅ Machine Health Status: Normal Operating Parameters Verified.")
