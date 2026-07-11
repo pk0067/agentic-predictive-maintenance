@@ -22,6 +22,7 @@ class MaintenanceState(TypedDict):
 
 
 def sensor_monitoring_node(state: MaintenanceState) -> Dict[str, Any]:
+    telemetry = state.get("telemetry", {})
     with open("maintenance_model.pkl", "rb") as f:
         model = pickle.load(f)
     input_df = pd.DataFrame([state["telemetry"]])
