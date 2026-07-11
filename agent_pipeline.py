@@ -31,7 +31,7 @@ def sensor_monitoring_node(state: MaintenanceState) -> Dict[str, Any]:
     if prediction == 1:
         if (state["telemetry"]["Air_Temperature_K"] > 303) | (state["telemetry"]["Torque_Nm"] > 50):
             failure_label = "High Heat Failure"
-        elif state["telemetry"][Tool_Wear_min] > 220:
+        elif state["telemetry"]["Tool_Wear_min"] > 220:
             failure_label = "Excessive Tool Wear"
 
     return {"is_anamoly": bool(prediction == 1), "failure_type": failure_label}
